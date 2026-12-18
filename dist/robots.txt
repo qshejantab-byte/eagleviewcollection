@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_source-assets/
+Disallow: /_qa/
+Disallow: /tools/
+
+Sitemap: https://www.eagleviewcollection.example/sitemap.xml

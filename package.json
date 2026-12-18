@@ -1,0 +1,13 @@
+{
+  "name": "eagle-view-collection",
+  "private": true,
+  "description": "Eagle View Collection website. Plain HTML, CSS and JavaScript; these tools are for development only.",
+  "scripts": {
+    "images": "node tools/images.js",
+    "build": "node tools/build.js",
+    "domain": "node tools/set-domain.js"
+  },
+  "devDependencies": {
+    "sharp": "0.33.5"
+  }
+}
