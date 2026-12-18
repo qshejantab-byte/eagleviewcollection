@@ -78,3 +78,25 @@ CLS was 0.000 everywhere, so layout stability was already good.
 | 4 | Header and rail checks moved to the next animation frame (no forced layout during start-up) |
 | 5 | `content-visibility: auto` on sections far below the screen: the browser skips their layout and paint until the guest scrolls near |
 | 6 | gzip/deflate and long cache lifetimes in `.htaccess` (verified headers); brand link labels fixed |
+
+## 6. Result after the fixes (Slow 4G, median of 3 interleaved runs; full tables in NETWORK_TEST_REPORT.md)
+
+| Page | LCP | Usable (Interactive) | Image bytes | Score |
+|---|---|---|---|---|
+| Home | 4.1 → **2.0 s** | 4.2 → **2.0 s** | 729 → **68 KB** | 81 → **96** |
+| Lodge | 2.9 → **1.9 s** | 3.0 → **2.0 s** | 1,488 → **147 KB** | 76 → **87** |
+| Farm | 5.0 → **2.0 s** | 5.3 → **2.1 s** | 998 → **111 KB** | 67 → **81** |
+| Golf | 2.9 → **2.0 s** | 3.0 → **2.0 s** | 334 → **86 KB** | 80 → **93** |
+| Kimi | 2.4 → **2.0 s** | 2.4 → **2.0 s** | 586 → **71 KB** | 85 → **94** |
+
+All five pages now meet the **LCP ≤ 2.5 s** target under Slow 4G, and CLS stays at 0.000.
+
+**Regression checks on the final production build (all passed):**
+- 25/25 layouts
+- 77/77 and 53/53 interaction checks
+- 0 accessibility violations (with all sections rendered)
+- 0 dashes in guest copy
+
+**Two further fixes found during regression:**
+- **Homepage progress lines** animated `width` (forcing layout every frame); they now use `transform`, which is GPU-composited.
+- **`favicon.ico` added** to the build: a browser opening a raw image would otherwise request it and get a 404.

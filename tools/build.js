@@ -5,10 +5,14 @@ const fs = require("fs");
 const path = require("path");
 
 const OUT = "dist";
-const PUBLIC = ["index.html", "404.html", "lodge", "farm", "golf", "kimi", "assets", "sitemap.xml", "robots.txt", ".htaccess"];
+const PUBLIC = ["index.html", "404.html", "favicon.ico", "lodge", "farm", "golf", "kimi", "assets", "sitemap.xml", "robots.txt", ".htaccess"];
+
+// On Vercel (which sets VERCEL=1) .htaccess is not used and would be served as a public file: leave it out.
+// Vercel gets the same headers from vercel.json instead.
+const items = process.env.VERCEL ? PUBLIC.filter(f => f !== ".htaccess") : PUBLIC;
 
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const item of PUBLIC) fs.cpSync(item, path.join(OUT, item), { recursive: true });
+for (const item of items) fs.cpSync(item, path.join(OUT, item), { recursive: true });
 
 // List what was packaged and make sure nothing internal slipped in
 const files = [];
